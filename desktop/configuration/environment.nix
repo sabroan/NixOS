@@ -51,7 +51,6 @@
       gnome-calendar
       gnome-console
       gnome-logs
-      gnome-secrets
       gnome-system-monitor
       gnome-text-editor
       loupe
