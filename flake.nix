@@ -1,7 +1,7 @@
 {
   inputs = {
     nixpkgs = {
-      url = "github:nixos/nixpkgs/nixos-unstable";
+      url = "github:nixos/nixpkgs/nixos-26.11";
     };
     nixos-hardware = {
       url = "github:nixos/nixos-hardware/master";
@@ -24,10 +24,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:nix-community/impermanence";
     };
-    # amethyst-mod-manager = {
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    #   url = "github:ChrisDKN/Amethyst-Mod-Manager";
-    # };
   };
 
   outputs =
