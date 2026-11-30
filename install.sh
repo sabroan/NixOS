@@ -11,9 +11,34 @@ ETC_NIX_DIR="${ETC_DIR}/nixos"
 
 read -rp "Run Disko (this WILL wipe all targeted disks)? [y|Y]: " CONFIRM_DISKO
 
+DISKO_FILE="${CURRENT_DIR}/${HOST}/disko.nix"
+
 if [[ "${CONFIRM_DISKO:-}" =~ ^[Yy]$ ]]; then
-  echo "Running Disko formatting and mounting..."
-  nix --extra-experimental-features "nix-command flakes" run github:nix-community/disko -- --mode destroy,format,mount --yes-wipe-all-disks "${CURRENT_DIR}/${HOST}/disko.nix"
+  read -r -p "Wipe SECONDARY disk (/data)? [y/N]: " WIPE_SECONDARY
+
+  if [[ "$WIPE_SECONDARY" =~ ^[Yy]$ ]]; then
+    echo "Wiping PRIMARY and SECONDARY disks..."
+    nix --extra-experimental-features "nix-command flakes" run github:nix-community/disko -- \
+      --mode destroy,format,mount --yes-wipe-all-disks "$DISKO_FILE"
+  else
+    echo "Wiping PRIMARY disk only..."
+    TMP_DISKO="$(mktemp /tmp/disko-main-only-XXXXXX.nix)"
+    trap 'rm -f "$TMP_DISKO"' EXIT
+
+    cat > "$TMP_DISKO" <<EOF
+let
+  cfg = import ${DISKO_FILE};
+in
+  cfg // {
+    disko.devices = cfg.disko.devices // {
+      disk = builtins.removeAttrs cfg.disko.devices.disk [ "secondary" ];
+    };
+  }
+EOF
+
+    nix --extra-experimental-features "nix-command flakes" run github:nix-community/disko -- \
+      --mode destroy,format,mount --yes-wipe-all-disks "$TMP_DISKO"
+  fi
 else
   echo "Assuming /mnt is already mounted. Verifying..."
   if ! mountpoint -q /mnt; then
@@ -59,7 +84,7 @@ else
   done
 
   mkdir -p -m 700 "${USER_SECRET_DIR}"
-  
+
   printf '%s' "${PASS1}" | nix-shell -p whois --run "mkpasswd -m sha-512 -s" | tee "${USER_SECRET_FILE}" > /dev/null
   chmod 600 "${USER_SECRET_FILE}"
   unset PASS1 PASS2
