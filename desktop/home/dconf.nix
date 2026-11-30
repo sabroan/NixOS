@@ -55,7 +55,6 @@ in
           "org.gnome.Calendar.desktop"
           "org.gnome.Boxes.desktop"
           "org.gnome.Extensions.desktop"
-          "org.gnome.World.Secrets.desktop"
           "org.gnome.Logs.desktop"
           "org.gnome.Settings.desktop"
           "org.gnome.SystemMonitor.desktop"

@@ -5,7 +5,7 @@
       nixfmt
     ];
     persistence = {
-      "/nix/state/home" = {
+      "/nix/state" = {
         directories = [
           {
             directory = ".config/Code/User/globalStorage/bmewburn.vscode-intelephense-client";

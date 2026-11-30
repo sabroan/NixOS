@@ -2,7 +2,7 @@
   home = {
     packages = [ pkgs.telegram-desktop ];
     persistence = {
-      "/nix/state/home" = {
+      "/nix/state" = {
         directories = [
           {
             directory = ".local/share/TelegramDesktop";

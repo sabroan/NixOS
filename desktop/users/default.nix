@@ -23,7 +23,7 @@
     ];
     home = {
       persistence = {
-        "/nix/state/home" = {
+        "/nix/state" = {
           directories = [
             {
               directory = ".config/fragments";
