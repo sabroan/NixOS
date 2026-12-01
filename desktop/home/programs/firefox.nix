@@ -131,6 +131,8 @@
       Preferences = {
         "browser.cache.disk.enable" = false;
         "browser.newtab.preload" = false;
+        "browser.privatebrowsing.autostart" = true;
+        "browser.sessionstore.interval" = 0;
         "browser.sessionstore.privacy_level" = 2;
         "browser.sessionstore.resume_from_crash" = false;
         "browser.tabs.unloadOnLowMemory" = true;
