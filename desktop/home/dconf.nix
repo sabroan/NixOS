@@ -163,6 +163,7 @@ in
         ];
         disable-user-extensions = false;
         enabled-extensions = with pkgs.gnomeExtensions; [
+          app-volumes.extensionUuid
           appindicator.extensionUuid
           hide-minimized.extensionUuid
           in-picture.extensionUuid
@@ -178,6 +179,7 @@ in
   };
 
   home.packages = with pkgs.gnomeExtensions; [
+    app-volumes
     appindicator
     hide-minimized
     in-picture
