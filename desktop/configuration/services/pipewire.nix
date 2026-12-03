@@ -5,18 +5,6 @@
       enable = true;
       support32Bit = true;
     };
-    extraConfig = {
-      pipewire = {
-        "92-low-latency" = {
-          "context.properties" = {
-            "default.clock.max-quantum" = 4096;
-            "default.clock.min-quantum" = 2048;
-            "default.clock.quantum" = 2048;
-            "default.clock.rate" = 48000;
-          };
-        };
-      };
-    };
     jack = {
       enable = false;
     };
