@@ -21,6 +21,7 @@
 
   programs.vscode = {
     enable = true;
+    package = pkgs.vscode.fhs;
     profiles = {
       default = {
         extensions = with pkgs.nix-vscode-extensions.vscode-marketplace; [
