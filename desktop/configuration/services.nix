@@ -4,6 +4,9 @@
     ./services/pipewire.nix
   ];
   services = {
+    avahi = {
+      enable = false;
+    };
     desktopManager = {
       gnome = {
         enable = true;
@@ -24,8 +27,9 @@
       core-developer-tools = {
         enable = false;
       };
+      # https://wiki.nixos.org/wiki/Secret_Service
       gnome-keyring = {
-        enable = true;
+        enable = false;
       };
       gnome-online-accounts = {
         enable = false;
