@@ -14,6 +14,7 @@
         ];
         files = [
           ".config/Code/User/globalStorage/state.vscdb"
+          ".config/Code/User/chatLanguageModels.json"
         ];
       };
     };
