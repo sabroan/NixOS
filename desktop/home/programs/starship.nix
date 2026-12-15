@@ -6,6 +6,7 @@
       "nerd-font-symbols"
     ];
     settings = {
+      scaleway = false; # Disable scaleway, triggering warn after update.
       add_newline = true;
 
       format = builtins.concatStringsSep "" [
