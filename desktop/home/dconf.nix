@@ -66,7 +66,6 @@ in
         apps = [
           "org.gnome.Papers.desktop"
           "com.github.finefindus.eyedropper.desktop"
-          "de.haeckerfelix.Fragments.desktop"
           "org.gnome.Loupe.desktop"
           "org.gnome.TextEditor.desktop"
           "org.gnome.Showtime.desktop"

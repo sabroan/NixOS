@@ -44,7 +44,6 @@
     };
     systemPackages = with pkgs; [
       eyedropper
-      fragments
       gnome-autoar
       gnome-bluetooth
       gnome-boxes
