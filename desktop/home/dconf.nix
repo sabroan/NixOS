@@ -52,7 +52,6 @@ in
       "org/gnome/desktop/app-folders/folders/System" = {
         name = "System";
         apps = [
-          "org.gnome.Calendar.desktop"
           "org.gnome.Boxes.desktop"
           "org.gnome.Extensions.desktop"
           "org.gnome.Logs.desktop"
@@ -64,6 +63,9 @@ in
       "org/gnome/desktop/app-folders/folders/Utilities" = {
         name = "Utilities";
         apps = [
+          "org.gnome.Calendar.desktop"
+          "org.gnome.Calculator.desktop"
+          "org.gnome.Characters.desktop"
           "org.gnome.Papers.desktop"
           "com.github.finefindus.eyedropper.desktop"
           "org.gnome.Loupe.desktop"

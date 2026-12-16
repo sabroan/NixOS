@@ -47,7 +47,9 @@
       gnome-autoar
       gnome-bluetooth
       gnome-boxes
+      gnome-calculator
       gnome-calendar
+      gnome-characters
       gnome-console
       gnome-logs
       gnome-system-monitor
@@ -56,7 +58,6 @@
       nautilus
       papers
       showtime
-      sushi
     ];
     variables = {
       HSA_OVERRIDE_GFX_VERSION = "11.0.0";

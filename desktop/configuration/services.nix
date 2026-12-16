@@ -29,10 +29,13 @@
       };
       # https://wiki.nixos.org/wiki/Secret_Service
       gnome-keyring = {
-        enable = false;
+        enable = true;
       };
       gnome-online-accounts = {
         enable = false;
+      };
+      sushi = {
+        enable = true;
       };
     };
     gvfs = {
