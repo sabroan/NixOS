@@ -1,5 +1,14 @@
 { pkgs, ... }: {
   xdg = {
+    desktopEntries = {
+      protontricks = {
+        name = "Protontricks";
+        comment = "Manage Proton compatibility tools";
+        exec = "protontricks --gui";
+        icon = "input-gaming";
+        categories = [ "Utility" ];
+      };
+    };
     portal = {
       config = {
         common = {

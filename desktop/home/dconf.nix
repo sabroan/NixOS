@@ -29,17 +29,26 @@ in
       };
       "org/gnome/desktop/app-folders" = {
         folder-children = [
-          "Internet"
+          "Development"
           "Games"
+          "Internet"
+          "Software"
           "System"
           "Utilities"
-          "Software"
+        ];
+      };
+      "org/gnome/desktop/app-folders/folders/Development" = {
+        name = "Development";
+        apps = [
+          "code.desktop"
+          "podman-desktop.desktop"
         ];
       };
       "org/gnome/desktop/app-folders/folders/Games" = {
         name = "Games";
         apps = [
           "steam.desktop"
+          "protontricks.desktop"
         ];
       };
       "org/gnome/desktop/app-folders/folders/Internet" = {
@@ -47,6 +56,11 @@ in
         apps = [
           "firefox.desktop"
           "org.telegram.desktop.desktop"
+        ];
+      };
+      "org/gnome/desktop/app-folders/folders/Software" = {
+        name = "Software";
+        apps = [
         ];
       };
       "org/gnome/desktop/app-folders/folders/System" = {
@@ -71,13 +85,6 @@ in
           "org.gnome.Loupe.desktop"
           "org.gnome.TextEditor.desktop"
           "org.gnome.Showtime.desktop"
-          "code.desktop"
-        ];
-      };
-      "org/gnome/desktop/app-folders/folders/Software" = {
-        name = "Software";
-        apps = [
-          "podman-desktop.desktop"
         ];
       };
       "org/gnome/desktop/background" = {
@@ -156,8 +163,9 @@ in
       };
       "org/gnome/shell" = {
         app-picker-layout = shell.app-picker-layout.to-layout [
-          "Internet"
+          "Development"
           "Games"
+          "Internet"
           "Software"
           "System"
           "Utilities"
