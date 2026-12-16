@@ -26,10 +26,6 @@
         "/nix/state" = {
           directories = [
             {
-              directory = ".config/fragments";
-              mode = "0700";
-            }
-            {
               directory = ".ssh";
               mode = "0700";
             }
