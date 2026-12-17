@@ -178,6 +178,7 @@ in
           in-picture.extensionUuid
           osd-volume-number.extensionUuid
           primary-input-on-lockscreen.extensionUuid
+          tiling-assistant.extensionUuid
         ];
         favorite-apps = [
           "org.gnome.Nautilus.desktop"
@@ -194,5 +195,6 @@ in
     in-picture
     osd-volume-number
     primary-input-on-lockscreen
+    tiling-assistant
   ];
 }
