@@ -1,9 +1,7 @@
 { inputs, pkgs, ... }: {
   home = {
     packages = [
-      (import inputs.nixpkgs-unstable {
-        system = pkgs.stdenv.hostPlatform.system;
-      }).llama-cpp-vulkan
+      inputs.llama-cpp.packages.${pkgs.stdenv.hostPlatform.system}.vulkan
     ];
     sessionVariables = {
       LLAMA_CACHE = "/data/llms/models";
@@ -12,10 +10,10 @@
   programs.nushell.shellAliases = {
     llama-start = ''
       ^llama-server ...[
-            "--batch-size" "2048"
+            "--batch-size" "512"
             "--cache-type-k" "q8_0"
             "--cache-type-v" "q8_0"
-            "--ctx-size" "131072"
+            "--ctx-size" "65536"
             "--fit" "on"
             "--flash-attn" "on"
             "--host" "127.0.0.1"
@@ -29,7 +27,7 @@
             "--parallel" "1"
             "--port" "9999"
             "--threads" "6"
-            "--ubatch-size" "512"
+            "--ubatch-size" "128"
           ]
     '';
   };

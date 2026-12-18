@@ -3,9 +3,6 @@
     nixpkgs = {
       url = "github:nixos/nixpkgs/nixos-26.11";
     };
-    nixpkgs-unstable = {
-      url = "github:NixOS/nixpkgs/nixos-unstable";
-    };
     nixos-hardware = {
       url = "github:nixos/nixos-hardware/master";
     };
@@ -26,6 +23,10 @@
     impermanence = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:nix-community/impermanence";
+    };
+    llama-cpp = {
+      url = "github:ggml-org/llama.cpp";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 

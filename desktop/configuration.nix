@@ -1,4 +1,4 @@
-{...}: {
+{ ... }: {
   imports = [
     ./configuration/boot.nix
     ./configuration/console.nix
