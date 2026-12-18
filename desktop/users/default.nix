@@ -29,10 +29,6 @@
               directory = ".ssh";
               mode = "0700";
             }
-            {
-              directory = ".local/share/Steam";
-              mode = "0700";
-            }
           ];
         };
       };
