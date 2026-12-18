@@ -15,18 +15,37 @@ let
     source="$HOME/.local/share/Steam"
     target="${state}/''${HOME#/home/}/.local/share/Steam"
 
+    rsync_flags=(
+      --include='/appcache/'
+      --include='/appcache/*.vdf'
+      --exclude='/appcache/***'
+
+      --exclude='/depotcache/'
+      --exclude='/logs/'
+      --exclude='/shader_cache*'
+
+      --include='/steamapps/'
+      --include='/steamapps/common/'
+      --include='/steamapps/common/***'
+      --include='/steamapps/compatdata/'
+      --include='/steamapps/compatdata/***'
+      --include='/steamapps/*.acf'
+      --include='/steamapps/*.vdf'
+      --exclude='/steamapps/***'
+    )
+
     case "$1" in
       restore)
         mkdir -p "$source" "$target"
 
         if [ -d "$target/config" ]; then
-          ${rsync} -a --delete "$target/" "$source/"
+          ${rsync} -a --delete "''${rsync_flags[@]}" "$target/" "$source/"
         fi
         ;;
 
       save)
         mkdir -p "$target"
-        ${rsync} -a --delete "$source/" "$target/"
+        ${rsync} -a --delete "''${rsync_flags[@]}" "$source/" "$target/"
         rm -rf "$source"
         ;;
     esac
