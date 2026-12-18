@@ -19,7 +19,7 @@
             "--fit" "on"
             "--flash-attn" "on"
             "--host" "127.0.0.1"
-            "--jinja" ""
+            "--jinja"
             "--lazy-mode" "on"
             "--load-mode" "mmap"
             "--models-dir" "/data/llms/models"
