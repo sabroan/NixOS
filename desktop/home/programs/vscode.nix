@@ -1,4 +1,32 @@
-{ lib, pkgs, ... }: {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  models = builtins.filter (model: builtins.hasAttr model.id config.services.llama.models) (
+    map
+      (
+        model:
+        model
+        // {
+          url = "http://${config.services.llama.host}:${toString config.services.llama.port}/v1";
+        }
+      )
+      [
+        {
+          id = "unsloth/Qwen4-35B-A3B-GGUF:Q2_K_XL";
+          name = "Qwen4";
+          toolCalling = true;
+          vision = true;
+          maxInputTokens = 16384;
+          maxOutputTokens = 16384;
+        }
+      ]
+  );
+in
+{
   home = {
     packages = with pkgs; [
       nil
@@ -14,10 +42,17 @@
         ];
         files = [
           ".config/Code/User/globalStorage/state.vscdb"
-          ".config/Code/User/chatLanguageModels.json"
         ];
       };
     };
+    file.".config/Code/User/chatLanguageModels.json".text = builtins.toJSON [
+      {
+        name = "llama.cpp";
+        vendor = "customendpoint";
+        apiType = "chat-completions";
+        inherit models;
+      }
+    ];
   };
 
   programs.vscode = {
