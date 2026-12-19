@@ -1,4 +1,5 @@
 {
+  config,
   inputs,
   lib,
   pkgs,
@@ -90,7 +91,7 @@ let
 in
 {
   environment.systemPackages = [
-    (lib.hiPrio (mkDispatcher "steam" (lib.getExe pkgs.steam)))
+    (lib.hiPrio (mkDispatcher "steam" (lib.getExe config.programs.steam.package)))
     (lib.hiPrio (mkDispatcher "protontricks" (lib.getExe' pkgs.protontricks "protontricks")))
   ];
 
