@@ -28,6 +28,10 @@
       url = "github:ggml-org/llama.cpp";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    opencode = {
+      url = "github:anomalyco/opencode";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -39,6 +43,7 @@
       nix-vscode-extensions,
       nixos-hardware,
       nixpkgs,
+      opencode,
       self,
       ...
     }@inputs:
@@ -51,6 +56,7 @@
             {
               nixpkgs.overlays = [
                 nix-vscode-extensions.overlays.default
+                opencode.overlays.default
               ];
             }
             chaotic.nixosModules.default
