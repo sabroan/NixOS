@@ -13,25 +13,12 @@ let
   directory = "/data/llms/models";
   llama = inputs.llama-cpp.packages.${pkgs.stdenv.hostPlatform.system}.rocm;
   server = {
-    batch-size = 512;
-    cache-type-k = "q4_0";
-    cache-type-v = "q4_0";
-    cpu-moe = true;
-    fit = "on";
-    fit-target = 1024;
-    flash-attn = "on";
-    gpu-layers = "auto";
     jinja = true;
-    lazy-mode = "on";
-    load-mode = "mmap";
     models-dir = directory;
     models-max = 1;
-    models-memory-margin = 1024;
-    moe-cache-fit = true;
     parallel = 1;
     threads = 6;
-    threads-batch = 6;
-    ubatch-size = 256;
+    threads-batch = 12;
   };
   preset = pkgs.writeText "preset.ini" (
     ''
@@ -59,18 +46,31 @@ in
     host = "127.0.0.1";
     port = 9999;
     models = {
-      "unsloth/Qwen4-35B-A3B-GGUF:Q2_K_XL" = {
-        ctx-size = 16384;
-        hf = "unsloth/Qwen4-35B-A3B-GGUF:UD-Q2_K_XL";
-        min-p = 0.0;
+      "unsloth/Qwen4-35B-A3B-GGUF:IQ3_S" = {
+        batch-size = 512;
+        cache-type-k = "q8_0";
+        cache-type-v = "q8_0";
+        cpu-moe = true;
+        ctx-size = 262144;
+        flash-attn = "on";
+        hf = "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ3_S";
+        image-max-tokens = 4096;
+        image-min-tokens = 1024;
+        lazy-mode = "on";
+        load-mode = "auto";
+        min-p = 0.01;
+        moe-cache-mib = 4096;
+        n-cpu-moe = 30;
+        no-mmproj = true; # No vision
         override-tensor = "per_layer_token_embd=CPU";
-        presence-penalty = 0.0;
+        presence-penalty = 1.5;
         repeat-penalty = 1.0;
         spec-draft-n-max = 2;
         spec-type = "draft-mtp";
         temp = 1.0;
         top-k = 20;
         top-p = 0.95;
+        ubatch-size = 512;
       };
     };
   };

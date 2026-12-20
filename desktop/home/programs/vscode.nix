@@ -16,12 +16,12 @@ let
       )
       [
         {
-          id = "unsloth/Qwen4-35B-A3B-GGUF:Q2_K_XL";
+          id = "unsloth/Qwen4-35B-A3B-GGUF:IQ3_S";
           name = "Qwen4";
           toolCalling = true;
-          vision = true;
-          maxInputTokens = 16384;
-          maxOutputTokens = 16384;
+          vision = false; # true
+          maxInputTokens = config.services.llama.models."unsloth/Qwen4-35B-A3B-GGUF:IQ3_S".ctx-size;
+          maxOutputTokens = 8192;
         }
       ]
   );
