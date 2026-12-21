@@ -62,11 +62,14 @@
             chaotic.nixosModules.default
             disko.nixosModules.disko
             home-manager.nixosModules.home-manager
-            {
+            ({ config, ... }: {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
-              home-manager.extraSpecialArgs = { inherit inputs; };
-            }
+              home-manager.extraSpecialArgs = {
+                inherit inputs;
+                llama = config.llama;
+              };
+            })
             nixos-hardware.nixosModules.common-cpu-amd
             nixos-hardware.nixosModules.common-cpu-amd-pstate
             nixos-hardware.nixosModules.common-gpu-amd

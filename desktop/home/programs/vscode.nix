@@ -1,30 +1,20 @@
 {
-  config,
   lib,
+  llama,
   pkgs,
   ...
 }:
 let
-  models = builtins.filter (model: builtins.hasAttr model.id config.services.llama.models) (
-    map
-      (
-        model:
-        model
-        // {
-          url = "http://${config.services.llama.host}:${toString config.services.llama.port}/v1";
-        }
-      )
-      [
-        {
-          id = "unsloth/Qwen4-35B-A3B-GGUF:IQ3_S";
-          name = "Qwen4";
-          toolCalling = true;
-          vision = false; # true
-          maxInputTokens = config.services.llama.models."unsloth/Qwen4-35B-A3B-GGUF:IQ3_S".ctx-size;
-          maxOutputTokens = 8192;
-        }
-      ]
-  );
+  models = lib.mapAttrsToList (ID: model: {
+    id = ID;
+    # Extract model name from repository/model ID
+    name = builtins.head (builtins.match ".*[/]([^/-]+).*" ID);
+    toolCalling = true;
+    vision = false;
+    maxInputTokens = model.ctx-size;
+    maxOutputTokens = 8192;
+    url = "http://${llama.host}:${toString llama.port}/v1";
+  }) llama.models;
 in
 {
   home = {

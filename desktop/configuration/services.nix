@@ -1,6 +1,7 @@
 { ... }: {
   imports = [
     ./services/lact.nix
+    ./services/llama-cpp.nix
     ./services/pipewire.nix
   ];
   services = {
