@@ -26,7 +26,7 @@
       rm = "rm -i";
 
       nxupdate = "sudo nixos-rebuild switch --flake path:/etc/nixos";
-      nxupgrade = "sudo sudo nix flake update --flake path:/etc/nixos";
+      nxupgrade = "sudo nix flake update --flake path:/etc/nixos";
       nxpurge = "sudo nix-collect-garbage -d";
       nxedit = "code /etc/nixos";
       nxverify = "nix-store --verify --check-contents";
