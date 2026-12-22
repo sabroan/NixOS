@@ -33,6 +33,18 @@ let
       };
     };
   };
+  settings = builtins.toJSON {
+    "$schema" = "https://pi.dev/schemas/settings.schema.json";
+    defaultProvider = "llama-local";
+    defaultThinkingLevel = "high";
+    packages = [
+      "npm:@dietrichgebert/ponytail"
+      "npm:context-mode"
+      "npm:modern-web-guidance"
+      "npm:pi-web-access"
+      "npm:agent-ste"
+    ];
+  };
   pi = {
     container = {
       name = "pi-sandbox";
@@ -44,6 +56,7 @@ let
           bash
           cacert
           coreutils
+          gnugrep
           gnutar
           gzip
           nodejs_26
@@ -82,6 +95,7 @@ in
     };
     file = {
       ".config/pi/models.json".text = config;
+      ".config/pi/settings.json".text = settings;
     };
     packages = with pkgs; [
       pi-coding-agent
@@ -92,22 +106,24 @@ in
     extraConfig = ''
       def pi-sandbox [...args: string] {
         let models = ${selection}
-        let selected = ($models | input list "Select model")
+        let selected = match ($models | length) {
+          0 => { error make {msg: "No models configured"} }
+          1 => { $models | first }
+          _ => { $models | input list "Select model" }
+        }
         if ($selected | is-empty) {
           return
         }
-
-        let settings = {
-          defaultModel: $selected
-          defaultProvider: "llama-local"
-          defaultThinkingLevel: "high"
-        } | to json
 
         let settingsDir = $"/tmp/pi-config-($nu.pid)"
         let settingsPath = ($settingsDir | path join "settings.json")
         mkdir $settingsDir
         cp $"($env.HOME)/.config/pi/models.json" $settingsDir
-        $settings | save --force $settingsPath
+        let settings = (
+          open $"($env.HOME)/.config/pi/settings.json"
+          | upsert defaultModel $selected
+        )
+        $settings | to json | save --force $settingsPath
 
         let image = "${pi.container.image}"
         let imageExist = (
