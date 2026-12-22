@@ -24,7 +24,7 @@ let
       cache-type-k = "q8_0";
       cache-type-v = "q8_0";
       cpu-moe = false;
-      ctx-size = 32768;
+      ctx-size = 65536;
       flash-attn = "on";
       image-max-tokens = 4096;
       image-min-tokens = 1024;
