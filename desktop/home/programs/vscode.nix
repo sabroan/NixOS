@@ -12,7 +12,7 @@ let
     toolCalling = true;
     vision = false;
     maxInputTokens = model.ctx-size;
-    maxOutputTokens = 8192;
+    maxOutputTokens = model.ctx-size;
     url = "http://${llama.host}:${toString llama.port}/v1";
   }) llama.models;
 in
@@ -69,20 +69,29 @@ in
           usernamehw.errorlens
         ];
         userSettings = {
-          # "chat.agent.codeBlockProgress" = false;
-          # "chat.agent.enabled" = false;
+          "[css]" = {
+            "editor.defaultFormatter" = "vscode.css-language-features";
+          };
+          "[html]" = {
+            "editor.defaultFormatter" = "vscode.html-language-features";
+          };
+          "[typescript]" = {
+            "editor.defaultFormatter" = "esbenp.prettier-vscode";
+          };
+          "chat.agent.codeBlockProgress" = false;
+          "chat.agent.enabled" = false;
           "chat.agent.sandbox.enabled" = "on";
-          # "chat.agent.thinking.generateTitles" = false;
+          "chat.agent.thinking.generateTitles" = false;
           "chat.agentHost.byokModels.enabled" = true;
           "chat.byokUtilityModelDefault" = "mainAgent";
-          # "chat.detectParticipant.enabled" = false;
-          # "chat.disableAIFeatures" = true;
-          # "chat.extensionTools.enabled" = false;
-          # "chat.extensionUnification.enabled" = false;
-          # "chat.implicitContext.suggestedContext" = false;
-          # "chat.math.enabled" = false;
-          # "chat.tools.todos.showWidget" = false;
-          # "chat.viewSessions.enabled" = false;
+          "chat.detectParticipant.enabled" = false;
+          "chat.disableAIFeatures" = true;
+          "chat.extensionTools.enabled" = false;
+          "chat.extensionUnification.enabled" = false;
+          "chat.implicitContext.suggestedContext" = false;
+          "chat.math.enabled" = false;
+          "chat.tools.todos.showWidget" = false;
+          "chat.viewSessions.enabled" = false;
           "editor.cursorBlinking" = "blink";
           "editor.cursorSmoothCaretAnimation" = "off";
           "editor.cursorStyle" = "line";
