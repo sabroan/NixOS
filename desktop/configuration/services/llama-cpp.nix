@@ -20,7 +20,7 @@ let
   models = {
     # https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF
     "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF" = {
-      batch-size = 1024;
+      batch-size = 512;
       cache-type-k = "q8_0";
       cache-type-v = "q8_0";
       cpu-moe = false;
@@ -36,9 +36,9 @@ let
       moe-cache-fit = true;
       n-cpu-moe = 24;
       n-gpu-layers = "all";
-      no-mmproj = true; # No vision
+      no-mmproj = false;
       override-tensor = "per_layer_token_embd=CPU";
-      presence-penalty = 0.1;
+      presence-penalty = 0.5;
       repeat-penalty = 1.0;
       shard = "${directory}/Qwen4/Qwen4-35B-A3B-ngram-BF16.gguf";
       spec-draft-n-max = 3;
@@ -46,7 +46,7 @@ let
       temp = 1.0;
       top-k = 20;
       top-p = 0.95;
-      ubatch-size = 256;
+      ubatch-size = 128;
     };
   };
   preset = pkgs.writeText "preset.ini" (
@@ -73,6 +73,11 @@ in
     environment.sessionVariables = {
       LLAMA_CACHE = directory;
     };
+    llama = {
+      host = "127.0.0.1";
+      inherit models;
+      port = 9999;
+    };
     services.llama-cpp = {
       enable = true;
       package = llama;
@@ -82,10 +87,13 @@ in
         models-preset = preset;
       };
     };
-    llama = {
-      host = "127.0.0.1";
-      inherit models;
-      port = 9999;
+    systemd.services.llama-cpp = {
+      serviceConfig = {
+        MemoryAccounting = true;
+        MemoryHigh = "26G";
+        MemoryMax = "28G";
+        MemorySwapMax = "0";
+      };
     };
   };
 }
