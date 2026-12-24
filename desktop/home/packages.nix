@@ -1,6 +1,6 @@
 { ... }: {
   imports = [
-    ./packages/pi-coding-agent.nix
+    ./packages/pi.nix
     ./packages/telegram.nix
   ];
 }
