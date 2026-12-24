@@ -48,7 +48,7 @@
       timeout = 1;
     };
     tmp = {
-      tmpfsSize = "25%";
+      tmpfsSize = "20%";
       useTmpfs = true;
     };
   };
