@@ -288,26 +288,6 @@
         "type": "github"
       }
     },
-    "opencode": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797931070,
-        "narHash": "sha256-6Cm9+5KezJ+MucvEnKAwOxDffmh7SJ2oz1fb07ldJXg=",
-        "owner": "anomalyco",
-        "repo": "opencode",
-        "rev": "db4f10559592eb0b4d2af39e2d5896aaf04a89f5",
-        "type": "github"
-      },
-      "original": {
-        "owner": "anomalyco",
-        "repo": "opencode",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "chaotic": "chaotic",
@@ -317,8 +297,7 @@
         "llama-cpp": "llama-cpp",
         "nix-vscode-extensions": "nix-vscode-extensions",
         "nixos-hardware": "nixos-hardware",
-        "nixpkgs": "nixpkgs_4",
-        "opencode": "opencode"
+        "nixpkgs": "nixpkgs_4"
       }
     }
   },
