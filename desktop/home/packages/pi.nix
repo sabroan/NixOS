@@ -208,7 +208,6 @@ in
       '';
     };
   };
-
   programs.nushell = {
     extraConfig = ''
       def pi-sandbox [...args: string] {
