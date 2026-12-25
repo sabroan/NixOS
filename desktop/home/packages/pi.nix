@@ -50,6 +50,79 @@ let
       ];
     };
   };
+  APPEND_SYSTEM = ''
+    # Workspace and filesystem policy
+    The current working directory is /workspace.
+
+    ## Workspace protection
+    - Treat /workspace as user-owned project data.
+    - Do not create, modify, delete, rename, or move files in /workspace unless the user explicitly requests that change.
+    - Do not use /workspace for temporary files, caches, logs, downloads, build artifacts, package installations, or environment configuration.
+    - Do not create hidden directories or files in /workspace for your own operational purposes.
+    - Do not modify project configuration merely to make your environment work.
+
+    ## Environment and temporary files
+    - All environment-specific data must stay under /tmp.
+    - Use /tmp for temporary files, caches, downloads, generated scripts, build artifacts, browser data, and other operational data.
+    - Prefer explicit temporary paths rather than tools' default locations.
+    - Set HOME and relevant cache/configuration environment variables to locations under /tmp when necessary.
+    - Never write environment-specific configuration into /workspace.
+
+    ## Insufficient space
+    - Before an operation that may consume substantial disk space, assess whether sufficient temporary storage is available.
+    - If the required temporary storage is unavailable or cannot be reasonably established, do not proceed.
+    - Never fall back to writing into /workspace or another protected location to work around insufficient space.
+    - Cancel the operation and explain what failed, how much space is required if known, and how much is available if known.
+    - Do not silently reduce scope or perform a partial operation unless the user explicitly authorizes it.
+
+    ## General rule
+    - If an operation requires modifying /workspace or using storage outside /tmp, ask the user for permission first.
+
+    ## Playwright browsers
+    - The image contains no browser binaries. On first use, Playwright downloads Chromium to `/tmp/.cache/ms-playwright`.
+    - If a browser task reports a missing browser, run `cd /tmp/config/npm && npx playwright install chromium` and retry.
+    - ALWAYS launch and execute Playwright outside `/workspace`. Use `/tmp` as the working directory for all Playwright execution.
+    - Before every Playwright launch, explicitly verify that the current working directory is outside `/workspace` and all its subdirectories.
+    - Never launch Playwright with `/workspace` as the current working directory, project root, or execution root.
+    - If Playwright scripts or configuration files are located inside `/workspace`, invoke them using absolute paths while keeping the process working directory outside `/workspace`.
+    - This restriction applies to all Playwright execution methods, including:
+      - Playwright CLI commands.
+      - Node.js scripts using Playwright.
+      - Browser automation scripts.
+      - Playwright MCP servers and browser tools.
+      - Agent-managed browser sessions.
+    - When installing Chromium, ensure the installation process also runs outside `/workspace` where possible.
+    - Keep the browser cache at `/tmp/.cache/ms-playwright`. Never redirect it into `/workspace`.
+    - If a browser launch is attempted from `/workspace` or a subdirectory, stop and restart it from `/tmp`.
+    Example:
+    ```bash
+    cd /tmp
+    node /workspace/tests/playwright-test.js
+
+    ## Delegation
+    - Decide whether to delegate before you read any code.
+    - Broad searches (where something is handled, every caller of a function): launch a `scout`.
+    - A change that touches more than three files: launch a `worker` with the goal; don't read those files first.
+    - Independent parts: one subagent each, launched in parallel.
+    - A quick lookup in one file or a one-line edit: do it yourself.
+    - Don't redo a subagent's work to check it; read only the lines its report cites.
+    - You keep the decisions and write the final answer.
+  '';
+  pi = pkgs.writeShellScriptBin "pi" ''
+    dir="''${PI_CODING_AGENT_DIR:-/tmp/config}"
+    mkdir -p "$dir"
+
+    cp ${pkgs.writeText "models.json" schemas.models} "$dir/models.json"
+    cp ${pkgs.writeText "settings.json" schemas.settings} "$dir/settings.json"
+    cp ${pkgs.writeText "APPEND_SYSTEM.md" APPEND_SYSTEM} "$dir/APPEND_SYSTEM.md"
+
+    fonts_conf=$(ls -d /nix/store/*-fontconfig*/etc/fonts/fonts.conf 2>/dev/null | head -n 1)
+    if [ -n "$fonts_conf" ]; then
+      export FONTCONFIG_FILE="$fonts_conf"
+    fi
+
+    exec ${lib.getExe' pkgs.nodejs_26 "npx"} --yes @earendil-works/pi-coding-agent "$@"
+  '';
   playwright = with pkgs; [
     alsa-lib
     atk
@@ -88,17 +161,18 @@ let
       name = container.name;
       tag = container.tag;
       contents =
-        with pkgs;
-        [
+        (with pkgs; [
           bash
           cacert
           coreutils
+          findutils
           fontconfig
           gnugrep
           gnutar
           gzip
           nodejs_26
-        ]
+        ])
+        ++ [ pi ]
         ++ playwright;
       extraCommands = ''
         mkdir -p usr/bin lib64
@@ -108,7 +182,6 @@ let
       config = {
         WorkingDir = "/workspace";
         Env = [
-          "FONTCONFIG_FILE=${pkgs.fontconfig}/etc/fonts/fonts.conf"
           "HOME=/tmp"
           "LD_LIBRARY_PATH=${lib.makeLibraryPath playwright}"
           "NODE_EXTRA_CA_CERTS=${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt"
@@ -116,13 +189,10 @@ let
           "PATH=${pkgs.nodejs_26}/bin:${pkgs.coreutils}/bin:/bin"
           "PI_CODING_AGENT_DIR=/tmp/config"
           "PI_CODING_AGENT_SESSION_DIR=/tmp/sessions"
+          "PI_PLAYWRIGHT_ARTIFACTS=/tmp/pi-playwright"
           "SSL_CERT_FILE=${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt"
         ];
-        Entrypoint = [ "${pkgs.nodejs_26}/bin/npx" ];
-        Cmd = [
-          "--yes"
-          "@earendil-works/pi-coding-agent"
-        ];
+        Entrypoint = [ (lib.getExe pi) ];
       };
     };
   };
@@ -137,64 +207,6 @@ in
         fi
       '';
     };
-    file = {
-      ".config/pi/models.json".text = schemas.models;
-      ".config/pi/settings.json".text = schemas.settings;
-      ".config/pi/APPEND_SYSTEM.md".text = ''
-        # Workspace and filesystem policy
-
-        The current working directory is /workspace.
-
-        ## Workspace protection
-
-        - Treat /workspace as user-owned project data.
-        - Do not create, modify, delete, rename, or move files in /workspace
-          unless the user explicitly requests that change.
-        - Do not use /workspace for temporary files, caches, logs, downloads,
-          build artifacts, package installations, or environment configuration.
-        - Do not create hidden directories or files in /workspace for your own
-          operational purposes.
-        - Do not modify project configuration merely to make your environment work.
-
-        ## Environment and temporary files
-
-        - All environment-specific data must stay under /tmp.
-        - Use /tmp for temporary files, caches, downloads, generated scripts,
-          build artifacts, browser data, and other operational data.
-        - Prefer explicit temporary paths rather than tools' default locations.
-        - Set HOME and relevant cache/configuration environment variables to
-          locations under /tmp when necessary.
-        - Never write environment-specific configuration into /workspace.
-
-        ## Insufficient space
-
-        - Before an operation that may consume substantial disk space, assess
-          whether sufficient temporary storage is available.
-        - If the required temporary storage is unavailable or cannot be
-          reasonably established, do not proceed.
-        - Never fall back to writing into /workspace or another protected
-          location to work around insufficient space.
-        - Cancel the operation and explain what failed, how much space is
-          required if known, and how much is available if known.
-        - Do not silently reduce scope or perform a partial operation unless
-          the user explicitly authorizes it.
-
-        ## General rule
-
-        If an operation requires modifying /workspace or using storage outside
-        /tmp, ask the user for permission first.
-
-        ## Playwright browsers
-
-        - The image contains no browser binaries. On first use, Playwright
-          downloads Chromium to /tmp/.cache/ms-playwright.
-        - If a browser task reports a missing browser, run
-          `cd /tmp/config/npm && npx playwright install chromium` and retry.
-      '';
-    };
-    packages = with pkgs; [
-      pi-coding-agent
-    ];
   };
 
   programs.nushell = {
@@ -210,51 +222,29 @@ in
           return
         }
 
-        let settingsDir = $"/tmp/pi-config-($nu.pid)"
-        mkdir $settingsDir
-        let settings = (
-          open $"($env.HOME)/.config/pi/settings.json"
-          | upsert defaultModel $selected
-        )
-        $settings | to json | save --force ($settingsDir | path join "settings.json")
+        ^podman image rm --force localhost/${container.name}:${container.tag}
+        ^podman load --input "${container.image}"
 
-        let image = "${container.image}"
-        let imageExist = (
-          ^podman image exists "${container.name}:${container.tag}"
-          | complete
-          | get exit_code
-        ) == 0
-        if not $imageExist {
-          ^podman load --input $image
-        }
-
-        try {
-          ^podman run ...[
-            "--add-host" "host.containers.internal:169.254.1.3"
-            "--cap-drop=ALL"
-            "--interactive"
-            "--network=pasta:--map-host-loopback,169.254.1.3"
-            "--pids-limit=512"
-            "--pull=missing"
-            "--read-only"
-            "--rm"
-            "--security-opt=no-new-privileges"
-            "--tmpfs" "/tmp:rw,nosuid,nodev,size=2g,mode=1777"
-            "--tmpfs" "/tmp/config:rw,nosuid,nodev,size=512m,mode=1777"
-            "--tty"
-            "--user" $"(^id -u | str trim):(^id -g | str trim)"
-            "--userns=keep-id"
-            "--volume" $"($env.PWD):/workspace:rw"
-            "--volume" $"($env.HOME)/.config/pi/APPEND_SYSTEM.md:/tmp/config/APPEND_SYSTEM.md:ro"
-            "--volume" $"($env.HOME)/.config/pi/models.json:/tmp/config/models.json:ro"
-            "--volume" $"($settingsDir | path join 'settings.json'):/tmp/config/settings.json:ro"
-            "--workdir" "/workspace"
-            "${container.name}:${container.tag}"
-            ...$args
-          ]
-        } finally {
-          rm -rf $settingsDir
-        }
+        ^podman run ...[
+          "--add-host" "host.containers.internal:169.254.1.3"
+          "--cap-drop=ALL"
+          "--interactive"
+          "--network=pasta:--map-host-loopback,169.254.1.3"
+          "--pids-limit=512"
+          "--pull=missing"
+          "--read-only"
+          "--rm"
+          "--security-opt=no-new-privileges"
+          "--tmpfs" "/tmp:rw,nosuid,nodev,size=2g,mode=1777"
+          "--tty"
+          "--user" $"(^id -u | str trim):(^id -g | str trim)"
+          "--userns=keep-id"
+          "--volume" $"($env.PWD):/workspace:rw"
+          "--workdir" "/workspace"
+          "localhost/${container.name}:${container.tag}"
+          "--model" $selected
+          ...$args
+        ]
       }
     '';
     shellAliases = {
