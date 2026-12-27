@@ -14,6 +14,7 @@ let
     models-dir = directory;
     models-max = 1;
     parallel = 1;
+    sleep-idle-seconds = 60;
     threads = 6;
     threads-batch = 12;
   };
@@ -93,7 +94,11 @@ in
         MemoryHigh = "26G";
         MemoryMax = "28G";
         MemorySwapMax = "0";
+        Restart = "on-failure";
+        RestartSec = lib.mkForce "5s";
       };
+      startLimitBurst = 3;
+      startLimitIntervalSec = 60;
     };
   };
 }
