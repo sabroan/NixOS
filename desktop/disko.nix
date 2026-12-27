@@ -64,8 +64,7 @@
                   "noatime"
                   "nodiscard"
                   "nofail"
-                  "x-systemd.automount"
-                  "x-systemd.device-timeout=5s"
+                  "x-systemd.device-timeout=15s"
                 ];
               };
             };
