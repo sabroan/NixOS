@@ -27,6 +27,9 @@ in
       "org/gnome/Console" = {
         transparency = true;
       };
+      "org/gnome/desktop/a11y/interface" = {
+        "reduced-motion" = "reduce";
+      };
       "org/gnome/desktop/app-folders" = {
         folder-children = [
           "Development"
