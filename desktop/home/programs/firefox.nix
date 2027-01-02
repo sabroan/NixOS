@@ -1,4 +1,4 @@
-{ ... }: {
+{ pkgs, ... }: {
   programs.firefox = {
     enable = true;
     policies = {
@@ -251,6 +251,33 @@
                   "user-filters"
                 ];
               };
+            };
+          };
+        };
+        search = {
+          force = true;
+          default = "ddg";
+          engines = {
+            "DuckDuckGo" = {
+              definedAliases = [ "@ddg" ];
+              icon = "https://duckduckgo.com/favicon.ico";
+              urls = [{
+                template = "https://duckduckgo.com/?q={searchTerms}";
+              }];
+            };
+            "NixOS Packages" = {
+              definedAliases = [ "@np" ];
+              icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
+              urls = [{
+                template = "https://search.nixos.org/packages?query={searchTerms}";
+              }];
+            };
+            "NixOS Options" = {
+              definedAliases = [ "@no" ];
+              icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
+              urls = [{
+                template = "https://search.nixos.org/options?query={searchTerms}";
+              }];
             };
           };
         };
