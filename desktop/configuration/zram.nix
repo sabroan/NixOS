@@ -1,7 +1,7 @@
 { ... }: {
   zramSwap = {
     algorithm = "zstd";
-    enable = true;
+    enable = false;
     memoryPercent = 5;
   };
 }
