@@ -35,6 +35,7 @@ in
           "Development"
           "Games"
           "Internet"
+          "OpenMW"
           "Software"
           "System"
           "Utilities"
@@ -59,6 +60,13 @@ in
         apps = [
           "firefox.desktop"
           "org.telegram.desktop.desktop"
+        ];
+      };
+      "org/gnome/desktop/app-folders/folders/OpenMW" = {
+        name = "OpenMW";
+        apps = [
+          "org.openmw.launcher.desktop"
+          "org.openmw.cs.desktop"
         ];
       };
       "org/gnome/desktop/app-folders/folders/Software" = {
