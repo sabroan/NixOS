@@ -64,7 +64,6 @@
                   "noatime"
                   "nodiscard"
                   "nofail"
-                  "x-systemd.device-timeout=15s"
                 ];
               };
             };
